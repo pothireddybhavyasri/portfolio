@@ -1,33 +1,40 @@
 import React from 'react';
-import { portfolioData } from '../data/portfolio';
+import { BookOpen } from 'lucide-react';
+import { skillCategories, learningAreas } from '../data/skills';
 
-export default function Skills() {
+const Skills: React.FC = () => {
   return (
-    <section id="skills" className="py-24 relative">
-      <div className="container mx-auto px-6 max-w-6xl">
-        <div className="mb-16 gsap-reveal">
-          <h2 className="text-4xl md:text-5xl font-display font-bold text-white mb-6">Skills & Tech</h2>
-          <div className="h-1 w-20 bg-gradient-to-r from-secondary to-primary rounded-full" />
+    <section id="skills" className="w-full border-b border-white/[0.08] py-20 sm:py-24">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <div className="max-w-2xl">
+          <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#00A6D6]">
+            Technical Skills
+          </p>
+          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-4xl">
+            Tools I’ve built with, and areas I’m actively learning.
+          </h2>
+          <p className="mt-4 text-base leading-relaxed text-[#A7B0BE]">
+            An honest view of the languages, frameworks, and tools used across my projects and
+            coursework—separated from the broader engineering areas I am currently exploring.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 gsap-stagger-container">
-          {portfolioData.skills.map((category, index) => (
-            <div 
-              key={index} 
-              className="gsap-stagger-item group relative glass-card p-6 overflow-hidden transition-all duration-500 hover:border-white/20 hover:-translate-y-1"
+        {/* Technologies Used */}
+        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {skillCategories.map((category) => (
+            <div
+              key={category.category}
+              className="rounded-2xl border border-white/10 bg-[#0B0E14] p-6"
             >
-              {/* Subtle glowing orb in background on hover */}
-              <div className="absolute -inset-10 bg-gradient-to-r from-primary/10 to-secondary/10 opacity-0 group-hover:opacity-100 blur-2xl transition-opacity duration-500 rounded-full" />
-              
-              <h3 className="text-sm font-bold text-text-tertiary tracking-widest uppercase mb-6 relative z-10 group-hover:text-accent transition-colors">
+              <h3 className="font-display text-lg font-semibold text-[#F8FAFC]">
                 {category.category}
               </h3>
-              
-              <div className="flex flex-wrap gap-3 relative z-10">
-                {category.items.map((skill, i) => (
-                  <span 
-                    key={i} 
-                    className="px-4 py-2 bg-background border border-white/5 rounded-lg text-sm font-medium text-text-primary hover:border-primary/50 hover:bg-primary/10 hover:text-white transition-all cursor-default"
+              <p className="mt-1 text-xs leading-relaxed text-[#64748B]">{category.note}</p>
+              <div className="mt-5 flex flex-wrap gap-2">
+                {category.skills.map((skill) => (
+                  <span
+                    key={skill}
+                    className="rounded-md border border-white/10 bg-[#111621] px-3 py-1.5 text-xs font-medium text-[#CBD5E1]"
                   >
                     {skill}
                   </span>
@@ -36,7 +43,33 @@ export default function Skills() {
             </div>
           ))}
         </div>
+
+        {/* Learning Areas */}
+        <div className="mt-14">
+          <div className="flex items-center gap-2.5">
+            <BookOpen size={17} className="text-[#FF4F8B]" aria-hidden="true" />
+            <h3 className="font-display text-xl font-semibold text-[#F8FAFC]">
+              Currently Exploring &amp; Learning Areas
+            </h3>
+          </div>
+
+          <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {learningAreas.map((area) => (
+              <div
+                key={area.title}
+                className="rounded-xl border border-[#FF2D75]/20 bg-[#0B0E14] p-5"
+              >
+                <p className="font-display text-base font-semibold text-[#F8FAFC]">
+                  {area.title}
+                </p>
+                <p className="mt-2 text-xs leading-relaxed text-[#A7B0BE]">{area.focus}</p>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );
-}
+};
+
+export default Skills;

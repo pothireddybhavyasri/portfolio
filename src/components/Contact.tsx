@@ -1,77 +1,75 @@
 import React from 'react';
-import { portfolioData } from '../data/portfolio';
+import { Code2, FileText, Mail } from 'lucide-react';
 import { Github, Linkedin } from './icons';
-import { Mail, Phone, MapPin } from 'lucide-react';
+import { profile } from '../data/profile';
 
-import ResumeButton from './ResumeButton';
-
-export default function Contact() {
+const Contact: React.FC = () => {
   return (
-    <section id="contact" className="py-32 relative">
-      <div className="container mx-auto px-6 max-w-4xl text-center">
-        <div className="gsap-reveal mb-12">
-          <h2 className="text-5xl md:text-7xl font-display font-bold text-white mb-8 tracking-tight">
-            Let's Build Something.
-          </h2>
-          <p className="text-xl text-text-secondary max-w-2xl mx-auto leading-relaxed">
-            Have an opportunity, project idea, or collaboration in mind? Let's connect.
-          </p>
-        </div>
+    <section id="contact" className="w-full py-20 sm:py-24">
+      <div className="mx-auto max-w-4xl px-5 text-center sm:px-8">
+        <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#FF4F8B]">
+          Contact
+        </p>
+        <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-4xl">
+          Have an opportunity or an interesting problem to discuss?
+        </h2>
+        <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-[#A7B0BE] sm:text-lg">
+          I'm open to learning opportunities, software development internships, collaborations
+          and conversations around building practical software.
+        </p>
 
-        <div className="gsap-reveal flex flex-col items-center gap-12">
-          <div className="flex flex-col md:flex-row items-center justify-center gap-8 text-text-tertiary">
-            <a href={`mailto:${portfolioData.identity.email}`} className="flex items-center gap-3 hover:text-white transition-colors group">
-              <span className="p-3 bg-surface rounded-full group-hover:bg-primary/20 group-hover:text-primary transition-colors">
-                <Mail size={20} />
-              </span>
-              <span>{portfolioData.identity.email}</span>
-            </a>
-            
-            <a href={`tel:${portfolioData.identity.phone.replace(/\s+/g, '')}`} className="flex items-center gap-3 hover:text-white transition-colors group">
-              <span className="p-3 bg-surface rounded-full group-hover:bg-secondary/20 group-hover:text-secondary transition-colors">
-                <Phone size={20} />
-              </span>
-              <span>{portfolioData.identity.phone}</span>
-            </a>
-            
-            <div className="flex items-center gap-3 group">
-              <span className="p-3 bg-surface rounded-full group-hover:bg-accent/20 group-hover:text-accent transition-colors">
-                <MapPin size={20} />
-              </span>
-              <span>{portfolioData.identity.location}</span>
-            </div>
-          </div>
+        <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+          <a
+            href={profile.links.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#00A6D6] px-5 py-2.5 text-sm font-semibold text-[#050505] transition-colors hover:bg-[#38BDF8]"
+          >
+            <Linkedin size={16} aria-hidden="true" />
+            <span>LinkedIn</span>
+          </a>
 
-          <div className="flex flex-wrap justify-center items-center gap-4">
-            <a 
-              href={`mailto:${portfolioData.identity.email}`}
-              className="px-8 py-3 bg-white text-background hover:bg-gray-200 rounded-full font-medium transition-colors"
-            >
-              Email Me
-            </a>
-            <a 
-              href={portfolioData.identity.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-8 py-3 bg-surface border border-white/10 hover:border-white/30 text-white rounded-full font-medium transition-colors"
-            >
-              LinkedIn
-            </a>
-            <a 
-              href={portfolioData.identity.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-8 py-3 bg-surface border border-white/10 hover:border-white/30 text-white rounded-full font-medium transition-colors"
-            >
-              GitHub
-            </a>
-          </div>
-          
-          <div className="mt-4">
-            <ResumeButton />
-          </div>
+          <a
+            href={profile.links.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-white/15 bg-[#0B0E14] px-5 py-2.5 text-sm font-medium text-[#F8FAFC] transition-colors hover:border-white/30 hover:bg-[#111621]"
+          >
+            <Github size={16} aria-hidden="true" />
+            <span>GitHub</span>
+          </a>
+
+          <a
+            href={`mailto:${profile.links.email}`}
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-white/15 bg-[#0B0E14] px-5 py-2.5 text-sm font-medium text-[#F8FAFC] transition-colors hover:border-[#00A6D6]/50 hover:bg-[#111621]"
+          >
+            <Mail size={16} aria-hidden="true" />
+            <span>{profile.links.email}</span>
+          </a>
+
+          <a
+            href={profile.resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-white/15 bg-[#0B0E14] px-5 py-2.5 text-sm font-medium text-[#F8FAFC] transition-colors hover:border-[#FF2D75]/50 hover:bg-[#111621]"
+          >
+            <FileText size={16} aria-hidden="true" />
+            <span>Resume (PDF)</span>
+          </a>
+
+          <a
+            href={profile.links.leetcode}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-white/15 bg-[#0B0E14] px-5 py-2.5 text-sm font-medium text-[#A7B0BE] transition-colors hover:border-white/30 hover:text-white"
+          >
+            <Code2 size={16} aria-hidden="true" />
+            <span>LeetCode</span>
+          </a>
         </div>
       </div>
     </section>
   );
-}
+};
+
+export default Contact;

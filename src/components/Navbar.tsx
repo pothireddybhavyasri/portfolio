@@ -1,101 +1,187 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
-import ResumeButton from './ResumeButton';
+import React, { useEffect, useState } from 'react';
+import { FileText, Menu, X } from 'lucide-react';
+import { profile } from '../data/profile';
 
-const navLinks = [
-  { name: 'Home', href: '#home' },
-  { name: 'About', href: '#about' },
-  { name: 'Skills', href: '#skills' },
-  { name: 'Projects', href: '#projects' },
-  { name: 'Contact', href: '#contact' }
+export interface NavItem {
+  id: string;
+  label: string;
+}
+
+const navItems: NavItem[] = [
+  { id: 'home', label: 'Home' },
+  { id: 'about', label: 'About' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'stories', label: 'Engineering Stories' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'contact', label: 'Contact' },
 ];
 
-export default function Navbar() {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+interface NavbarProps {
+  activeRouteSlug?: string;
+  onNavigateHomeSection: (sectionId: string) => void;
+}
+
+const Navbar: React.FC<NavbarProps> = ({ activeRouteSlug, onNavigateHomeSection }) => {
+  const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>('home');
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  useEffect(() => {
+    if (activeRouteSlug) return;
+
+    const sectionIds = navItems.map((item) => item.id);
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => Boolean(el));
+
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+
+        if (visible.length > 0) {
+          setActiveSection(visible[0].target.id);
+        }
+      },
+      {
+        rootMargin: '-25% 0px -55% 0px',
+        threshold: [0.1, 0.25, 0.5],
+      }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [activeRouteSlug]);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [mobileOpen]);
+
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, sectionId: string) => {
+    e.preventDefault();
+    setMobileOpen(false);
+    setActiveSection(sectionId);
+    onNavigateHomeSection(sectionId);
+  };
+
   return (
-    <>
-      <motion.header
-        initial={{ y: -100, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.8, delay: 5.5, ease: "easeOut" }} // delay to allow intro to finish
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          isScrolled ? 'py-4' : 'py-6'
-        }`}
-      >
-        <div className="container mx-auto px-6 max-w-6xl">
-          <div className="flex items-center justify-between">
-            <a href="#home" className="text-xl font-display font-bold tracking-tighter text-white z-50">
-              BS.
-            </a>
+    <header
+      className={`sticky top-0 z-40 w-full transition-colors duration-200 ${
+        scrolled || activeRouteSlug
+          ? 'border-b border-white/[0.08] bg-[#050505]/92 backdrop-blur-md'
+          : 'border-b border-transparent bg-[#050505]/75 backdrop-blur-sm'
+      }`}
+    >
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
+        <a
+          href="/#home"
+          onClick={(e) => handleLinkClick(e, 'home')}
+          className="inline-flex items-center gap-2.5 text-sm font-semibold tracking-tight text-[#F8FAFC] hover:text-white"
+        >
+          <span
+            className="h-2.5 w-2.5 rounded-sm bg-[#00A6D6]"
+            aria-hidden="true"
+          />
+          <span className="font-display text-base">Bhavya Sri</span>
+        </a>
 
-            {/* Desktop Nav */}
-            <nav className={`hidden md:flex items-center gap-8 px-8 py-3 rounded-full transition-all duration-300 ${
-              isScrolled ? 'glass' : 'bg-transparent'
-            }`}>
-              {navLinks.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  className="text-sm font-medium text-text-secondary hover:text-white transition-colors"
-                >
-                  {link.name}
-                </a>
-              ))}
-            </nav>
+        {/* Desktop Navigation */}
+        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-1">
+          {navItems.map((item) => {
+            const isActive = activeRouteSlug
+              ? item.id === 'stories'
+              : activeSection === item.id;
 
-            <div className="hidden md:block z-50">
-              <ResumeButton variant="navbar" />
-            </div>
+            return (
+              <a
+                key={item.id}
+                href={`/#${item.id}`}
+                onClick={(e) => handleLinkClick(e, item.id)}
+                aria-current={isActive ? 'page' : undefined}
+                className={`rounded-md px-3 py-2 text-[13px] font-medium transition-colors ${
+                  isActive
+                    ? 'bg-white/[0.07] text-[#F8FAFC]'
+                    : 'text-[#A7B0BE] hover:bg-white/[0.04] hover:text-[#F8FAFC]'
+                }`}
+              >
+                {item.label}
+              </a>
+            );
+          })}
+        </nav>
 
-            {/* Mobile Toggle */}
-            <button
-              className="md:hidden z-50 text-white p-2"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            >
-              {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
-          </div>
-        </div>
-      </motion.header>
-
-      {/* Mobile Menu */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, backdropFilter: 'blur(0px)' }}
-            animate={{ opacity: 1, backdropFilter: 'blur(20px)' }}
-            exit={{ opacity: 0, backdropFilter: 'blur(0px)' }}
-            className="fixed inset-0 z-40 bg-surface/90 flex flex-col items-center justify-center pt-20"
+        <div className="flex items-center gap-2.5">
+          <a
+            href={profile.resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#00A6D6]/40 bg-[#00A6D6]/10 px-3.5 py-2 text-xs font-semibold text-[#38BDF8] transition-colors hover:border-[#00A6D6] hover:bg-[#00A6D6]/20 hover:text-white"
           >
-            <div className="flex flex-col items-center gap-8">
-              {navLinks.map((link) => (
+            <FileText size={14} aria-hidden="true" />
+            <span>Resume</span>
+          </a>
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-nav-drawer"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-white/[0.03] text-[#F8FAFC] hover:bg-white/[0.08] lg:hidden"
+          >
+            {mobileOpen ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile Navigation Drawer */}
+      {mobileOpen && (
+        <div
+          id="mobile-nav-drawer"
+          className="border-t border-white/[0.08] bg-[#080A0F] px-5 py-4 lg:hidden"
+        >
+          <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
+            {navItems.map((item) => {
+              const isActive = activeRouteSlug
+                ? item.id === 'stories'
+                : activeSection === item.id;
+
+              return (
                 <a
-                  key={link.name}
-                  href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="text-3xl font-display font-bold text-text-secondary hover:text-white transition-colors"
+                  key={item.id}
+                  href={`/#${item.id}`}
+                  onClick={(e) => handleLinkClick(e, item.id)}
+                  className={`rounded-lg px-3.5 py-2.5 text-sm font-medium transition-colors ${
+                    isActive
+                      ? 'bg-[#00A6D6]/15 text-[#38BDF8]'
+                      : 'text-[#A7B0BE] hover:bg-white/[0.05] hover:text-[#F8FAFC]'
+                  }`}
                 >
-                  {link.name}
+                  {item.label}
                 </a>
-              ))}
-              <div className="mt-8" onClick={() => setMobileMenuOpen(false)}>
-                <ResumeButton />
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </>
+              );
+            })}
+          </nav>
+        </div>
+      )}
+    </header>
   );
-}
+};
+
+export default Navbar;

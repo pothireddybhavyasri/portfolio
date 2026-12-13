@@ -1,65 +1,97 @@
 import React from 'react';
-import { portfolioData } from '../data/portfolio';
+import { GraduationCap, Compass } from 'lucide-react';
+import { profile } from '../data/profile';
 
-export default function About() {
+const About: React.FC = () => {
   return (
-    <section id="about" className="py-24 relative overflow-hidden">
-      <div className="container mx-auto px-6 max-w-6xl relative z-10">
-        
-        {/* Professional Summary */}
-        <div className="mb-20 gsap-reveal glass-card p-8 md:p-12 border-l-4 border-l-primary shadow-2xl relative overflow-hidden group">
-          <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-secondary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
-          <h2 className="text-2xl md:text-3xl font-display font-bold text-white mb-6 tracking-tight relative z-10">
-            {portfolioData.summary.heading}
-          </h2>
-          <p className="text-xl md:text-2xl text-text-secondary leading-relaxed font-light relative z-10">
-            {portfolioData.summary.content}
-          </p>
-        </div>
-
-        <div className="flex flex-col md:flex-row gap-16 items-start">
-          
-          <div className="md:w-1/3 gsap-reveal">
-            <h2 className="text-4xl md:text-5xl font-display font-bold text-white mb-6">
-              {portfolioData.about.heading}
+    <section id="about" className="w-full border-b border-white/[0.08] py-20 sm:py-24">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
+          {/* Narrative */}
+          <div className="lg:col-span-7">
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#00A6D6]">
+              About Me
+            </p>
+            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-4xl">
+              Curious about how software works behind the interface.
             </h2>
-            <div className="h-1 w-20 bg-gradient-to-r from-primary to-accent rounded-full" />
-          </div>
-          
-          <div className="md:w-2/3 flex flex-col gap-8">
-            <div className="gsap-reveal text-lg text-text-secondary leading-relaxed">
-              {portfolioData.about.content}
-            </div>
-            
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-4">
-              <div className="gsap-reveal glass-card p-6 border-l-2 border-l-primary">
-                <h3 className="text-sm text-text-tertiary uppercase tracking-wider mb-4">Education</h3>
-                <p className="text-lg font-medium text-white mb-1">{portfolioData.about.education.degree}</p>
-                <p className="text-text-secondary mb-3">{portfolioData.about.education.institution}</p>
-                <div className="flex justify-between items-center text-sm">
-                  <span className="text-accent">{portfolioData.about.education.duration}</span>
-                  <span className="bg-white/10 px-3 py-1 rounded-full text-white font-medium">CGPA: {portfolioData.about.education.cgpa}</span>
-                </div>
-              </div>
-              
-              <div className="gsap-reveal glass-card p-6 border-l-2 border-l-secondary">
-                <h3 className="text-sm text-text-tertiary uppercase tracking-wider mb-4">Core Focus</h3>
-                <div className="flex flex-wrap gap-2">
-                  {portfolioData.about.skills.slice(0, 5).map(skill => (
-                    <span key={skill} className="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-sm text-text-secondary">
-                      {skill}
-                    </span>
-                  ))}
-                  <span className="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-sm text-text-secondary">
-                    + more
-                  </span>
-                </div>
-              </div>
+
+            <div className="mt-6 space-y-5 text-base leading-relaxed text-[#A7B0BE]">
+              <p>
+                I’m <span className="font-medium text-[#F8FAFC]">{profile.name}</span>, a
+                B.Tech Computer Science student at ACE Engineering College in Hyderabad. What
+                keeps me drawn to software engineering is wanting to understand what happens
+                beneath the surface—how user actions flow into validation, state updates, APIs,
+                and databases.
+              </p>
+              <p>
+                My learning started with C, Java, Python, and small desktop GUI utilities, then
+                grew into building full-stack web applications with React, Next.js, Node.js, and
+                FastAPI, as well as exploring cross-platform UI development in Flutter and Dart.
+              </p>
+              <p>
+                Alongside building practical projects, I spend consistent time strengthening Data
+                Structures and Algorithms in Java and exploring applied AI/ML—paying attention
+                not just to whether a feature runs, but to the engineering decisions, trade-offs,
+                and limitations behind it.
+              </p>
             </div>
           </div>
-          
+
+          {/* Education & Focus */}
+          <div className="flex flex-col gap-6 lg:col-span-5">
+            <div className="rounded-xl border border-white/10 bg-[#0B0E14] p-6">
+              <div className="flex items-start gap-4">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#00A6D6]/30 bg-[#00A6D6]/10 text-[#00A6D6]">
+                  <GraduationCap size={20} aria-hidden="true" />
+                </div>
+                <div>
+                  <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#64748B]">
+                    Education
+                  </p>
+                  <h3 className="mt-1 font-display text-lg font-semibold text-[#F8FAFC]">
+                    {profile.education.degree}
+                  </h3>
+                  <p className="mt-1 text-sm text-[#A7B0BE]">
+                    {profile.education.institution}
+                  </p>
+                  <p className="mt-2 font-mono text-xs text-[#38BDF8]">
+                    {profile.education.timeline}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="rounded-xl border border-white/10 bg-[#0B0E14] p-6">
+              <div className="flex items-start gap-4">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#FF2D75]/30 bg-[#FF2D75]/10 text-[#FF4F8B]">
+                  <Compass size={20} aria-hidden="true" />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#64748B]">
+                    Target Opportunities
+                  </p>
+                  <h3 className="mt-1 font-display text-lg font-semibold text-[#F8FAFC]">
+                    Where I’m looking to contribute and grow
+                  </h3>
+                  <ul className="mt-4 flex flex-wrap gap-2">
+                    {profile.targetOpportunities.map((role) => (
+                      <li
+                        key={role}
+                        className="rounded-md border border-white/10 bg-[#111621] px-3 py-1.5 text-xs font-medium text-[#CBD5E1]"
+                      >
+                        {role}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
   );
-}
+};
+
+export default About;
